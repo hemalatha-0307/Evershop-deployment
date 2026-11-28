@@ -129,11 +129,6 @@ Each AWS service was configured with security and efficiency in mind, aligning w
 
 ---
 
-### 📚 Acknowledgement
-This project was completed as part of the **Nullclass Cloud Internship Program**, providing valuable exposure to **real AWS infrastructure design and DevOps practices**.
-
----
-
 ### 👩‍💻 Author
 **Hemalatha M**  
 *I build AI that people rely on, and the systems that keep it honest.*
