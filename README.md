@@ -77,12 +77,12 @@ Each task folder has the exact commands, notes and console screenshots that prov
 
 ---
 
-### 🧭 Design Notes & Next Steps
+### 🧭 Design Decisions
 **Trade-offs made**
 - Everything was built inside the AWS Free Tier, so instance sizes were kept small on purpose.
 - Task 1 provisions and validates the managed RDS tier. The Evershop app in Task 2 runs with its bundled PostgreSQL container.
 
-**What I'd do next at production scale**
+**If I rebuilt it today**
 - 🧱 **Infrastructure as Code:** define the whole stack in Terraform so it can be rebuilt and reviewed like code.
 - 🗄️ **Managed database for the app:** move Evershop onto RDS PostgreSQL with automated backups and point-in-time recovery.
 - 📈 **Smarter scaling:** target-tracking policies on CPU and request count, plus CloudWatch alarms and dashboards.
