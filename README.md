@@ -21,14 +21,6 @@ The goal was to architect, deploy, and scale a production-like web application u
 
 ---
 
-### 🧩 Project Objectives
-- Design and deploy a **multi-tier e-commerce application** architecture.
-- Implement **database hosting, application deployment, storage integration, scaling, and content delivery** using AWS cloud services.
-- Configure **domain management and SSL** for secure, production-ready access.
-- Optimize performance with **CloudFront caching** and **Auto Scaling**.
-
----
-
 ### ☁️ AWS Architecture Summary
 The final architecture consists of:
 
@@ -41,6 +33,11 @@ The final architecture consists of:
 - **Route 53** for custom domain management (`evershopintern.com`).  
 - **AWS Certificate Manager (ACM)** for HTTPS/SSL encryption.  
 - **CloudFront** CDN for faster global content delivery.
+
+---
+
+### 🏗️ Architecture Diagram
+![E-commerce Deployment Architecture](architecture-diagram.png)
 
 ---
 
@@ -63,34 +60,6 @@ The final architecture consists of:
 
 6. **Performance Optimization:**  
    Integrated **CloudFront** with the S3 bucket, enabled **Origin Access Control (OAC)** for security, and tested caching and latency improvements globally.
-
----
-
-### 🧠 Key Learnings
-- End-to-end understanding of **AWS cloud architecture design** and service integration.  
-- Hands-on experience with **networking, IAM, security groups, and scaling policies**.  
-- Best practices for **deploying production-ready applications** with resilience and performance optimization.  
-- Skills in **cost-effective cloud resource management** using AWS Free Tier.
-
----
-
-### 🛠️ Tech Stack
-| Layer | Service / Tool | Purpose |
-|-------|----------------|----------|
-| Database | Amazon RDS (MySQL) | Managed relational database |
-| Backend | Node.js (Docker on EC2) | Evershop application hosting |
-| Storage | Amazon S3 | Product image storage |
-| Networking | VPC, Subnets, Security Groups | Secure network configuration |
-| Load Balancing | Application Load Balancer | Traffic distribution |
-| Scaling | Auto Scaling Group | Dynamic instance scaling |
-| Domain | Route 53 | Custom domain management |
-| Security | ACM | SSL certificate management |
-| CDN | CloudFront | Global content delivery & caching |
-
----
-
-### 🏗️ Architecture Diagram
-![E-commerce Deployment Architecture](architecture-diagram.png)
 
 ---
 
@@ -119,13 +88,6 @@ Each task folder has the exact commands, notes and console screenshots that prov
 - 📈 **Smarter scaling:** target-tracking policies on CPU and request count, plus CloudWatch alarms and dashboards.
 - 🛡️ **Edge protection:** AWS WAF on the load balancer and CloudFront to block bad traffic before it reaches the app.
 - 🚀 **CI/CD:** build the Docker image in a pipeline and roll it out to the Auto Scaling Group with zero downtime.
-
-
----
-
-### 🏁 Outcome
-The deployment successfully transformed a standalone e-commerce app into a **scalable, secure, and globally optimized cloud application**.  
-Each AWS service was configured with security and efficiency in mind, aligning with real-world cloud deployment standards.
 
 ---
 
