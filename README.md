@@ -16,7 +16,7 @@ The goal was to architect, deploy, and scale a production-like web application u
 | 🏗️ | **Three-tier, two-AZ design.** Separate web, app and database subnets across two Availability Zones, with an internet-facing load balancer for the web tier and an internal one for the app tier. | One AZ going down doesn't take the store down, and each tier only talks to the one next to it. |
 | 🔒 | **Private database tier.** RDS has no public access, and its security group accepts port 3306 only from the app tier's security group. | The database can't be reached from the internet, even if an IP leaks. |
 | 🔁 | **Self-healing app tier.** An Auto Scaling Group built from a Launch Template, behind an Application Load Balancer with health checks. | Unhealthy instances are replaced automatically, and traffic only reaches healthy ones. |
-| 🔐 | **HTTPS end to end.** An ACM certificate on the ALB, with every HTTP request redirected to HTTPS on `evershopintern.com`. | No plain-text traffic and a real custom domain, as in production. |
+| 🔐 | **HTTPS on every request.** An ACM certificate on the ALB, with every HTTP request redirected to HTTPS on `evershopintern.com`. | No plain-text traffic and a real custom domain, as in production. |
 | 🌍 | **Private S3 behind CloudFront.** Origin Access Control means images load only through the CDN, never straight from the bucket. | Image loads dropped from ~1–2 s (direct S3) to under 1 s, and the bucket stays private. |
 
 ---
@@ -85,7 +85,7 @@ Each task folder has the exact commands, notes and console screenshots that prov
 **If I rebuilt it today**
 - 🧱 **Infrastructure as Code:** define the whole stack in Terraform so it can be rebuilt and reviewed like code.
 - 🗄️ **Managed database for the app:** move Evershop onto RDS PostgreSQL with automated backups and point-in-time recovery.
-- 📈 **Smarter scaling:** target-tracking policies on CPU and request count, plus CloudWatch alarms and dashboards.
+- 📈 **Smarter scaling:** scheduled scaling for known traffic peaks, plus CloudWatch alarms and dashboards.
 - 🛡️ **Edge protection:** AWS WAF on the load balancer and CloudFront to block bad traffic before it reaches the app.
 - 🚀 **CI/CD:** build the Docker image in a pipeline and roll it out to the Auto Scaling Group with zero downtime.
 
